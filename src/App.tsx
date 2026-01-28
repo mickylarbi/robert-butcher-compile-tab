@@ -1,4 +1,5 @@
 import About from "./components/About";
+import Awards from "./components/Awards";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
@@ -12,6 +13,7 @@ function App() {
       <About />
       <Projects />
       <Skills />
+      <Awards />
     </main>
   );
 }
