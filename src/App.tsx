@@ -1,5 +1,7 @@
 import About from "./components/About";
 import Awards from "./components/Awards";
+import ContactForm from "./components/ContactForm";
+import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
@@ -16,6 +18,8 @@ function App() {
       <Skills />
       <Awards />
       <Testimonials />
+      <ContactForm />
+      <Footer />
     </main>
   );
 }
