@@ -1,5 +1,6 @@
 import { PROFILE } from "../utils/constants";
 import profilePicture from "../assets/robertButcher1.jpg";
+import { motion } from "motion/react";
 
 const Hero = () => {
   return (
@@ -7,18 +8,31 @@ const Hero = () => {
       className="relative flex min-h-screen items-end justify-center"
       id="hero"
     >
-      <img
+      <motion.img
         src={profilePicture}
         alt={PROFILE.name}
         className="absolute inset-0 z-10 h-full w-full object-cover"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
       />
-      <div className="absolute inset-0 z-10 bg-linear-to-b from-transparent from-60% to-black lg:from-30%"></div>
-      <div className="z-20 mx-4 max-w-3xl pb-20">
+      <motion.div
+        className="absolute inset-0 z-10 bg-linear-to-b from-transparent from-60% to-black lg:from-30%"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+      ></motion.div>
+      <motion.div
+        className="z-20 mx-4 max-w-3xl pb-20"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: 1 }}
+      >
         <h1 className="text-5xl font-semibold uppercase tracking-wide md:text-7xl">
           {PROFILE.name}
         </h1>
         <p className="pt-2 font-semibold">{PROFILE.info}</p>
-      </div>
+      </motion.div>
     </div>
   );
 };

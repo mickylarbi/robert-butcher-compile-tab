@@ -1,4 +1,5 @@
 import { send } from "@emailjs/browser";
+import { motion } from "motion/react";
 import {
   useState,
   type ChangeEventHandler,
@@ -72,7 +73,13 @@ const ContactForm = () => {
       <h2 className="my-8 text-center text-4xl font-semibold tracking-tighter">
         Let's connect
       </h2>
-      <form action="" onSubmit={handleSubmit}>
+      <motion.form
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 0.8, delay: 1 }}
+        action=""
+        onSubmit={handleSubmit}
+      >
         {/* Name */}
         <div className="mb-4">
           <input
@@ -85,7 +92,14 @@ const ContactForm = () => {
             className="mb-8 w-full appearance-none rounded-lg border border-gray-900 bg-transparent px-3 py-2 text-sm focus:border-gray-400 focus:outline-none"
           />
           {errors.name && (
-            <p className="text-sm text-pink-700">{errors.name}</p>
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              aria-live="polite"
+              className="text-sm text-pink-700"
+            >
+              {errors.name}
+            </motion.p>
           )}
         </div>
 
@@ -101,7 +115,14 @@ const ContactForm = () => {
             className="mb-8 w-full appearance-none rounded-lg border border-gray-900 bg-transparent px-3 py-2 text-sm focus:border-gray-400 focus:outline-none"
           />
           {errors.email && (
-            <p className="text-sm text-pink-700">{errors.email}</p>
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              aria-live="polite"
+              className="text-sm text-pink-700"
+            >
+              {errors.email}
+            </motion.p>
           )}
         </div>
 
@@ -117,7 +138,14 @@ const ContactForm = () => {
             className="mb-8 w-full appearance-none rounded-lg border border-gray-900 bg-transparent px-3 py-2 text-sm focus:border-gray-400 focus:outline-none "
           />
           {errors.message && (
-            <p className="text-sm text-pink-700">{errors.message}</p>
+            <motion.p
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              aria-live="polite"
+              className="text-sm text-pink-700"
+            >
+              {errors.message}
+            </motion.p>
           )}
         </div>
         <button
@@ -127,7 +155,7 @@ const ContactForm = () => {
         >
           {isSending ? "Sending..." : "Send"}
         </button>
-      </form>
+      </motion.form>
     </div>
   );
 };
